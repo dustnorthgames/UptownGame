@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101318" />
+  <title>Metro Mayhem</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="gameShell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">MM</div>
+        <div>
+          <h1>Metro Mayhem</h1>
+          <p>Retro top-down city action</p>
+        </div>
+      </div>
+      <div class="status">
+        <span id="statusText">On foot</span>
+        <button id="helpBtn" type="button">Controls</button>
+      </div>
+    </header>
+
+    <section class="game-wrap">
+      <canvas id="game" width="1280" height="720" aria-label="Metro Mayhem game canvas"></canvas>
+
+      <div class="hud">
+        <div class="hud-card">
+          <span>Cash</span>
+          <strong id="cash">$0</strong>
+        </div>
+        <div class="hud-card">
+          <span>Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="hud-card">
+          <span>Wanted</span>
+          <strong id="wanted">☆☆☆☆☆</strong>
+        </div>
+        <div class="hud-card wide">
+          <span>Mission</span>
+          <strong id="missionText">Find the yellow phone marker.</strong>
+        </div>
+      </div>
+
+      <div id="toast" class="toast">Welcome to Metro Mayhem</div>
+
+      <div id="helpPanel" class="modal hidden">
+        <div class="modal-card">
+          <h2>Controls</h2>
+          <div class="control-grid">
+            <div><kbd>WASD</kbd><span>Move / drive</span></div>
+            <div><kbd>E</kbd><span>Enter / exit nearby car</span></div>
+            <div><kbd>Space</kbd><span>Brake</span></div>
+            <div><kbd>Shift</kbd><span>Sprint on foot</span></div>
+            <div><kbd>R</kbd><span>Reset if stuck</span></div>
+            <div><kbd>Esc</kbd><span>Close this panel</span></div>
+          </div>
+          <p class="tip">Reach the yellow phone marker to start a job. Complete jobs for cash and score. Police arrive if your wanted level rises.</p>
+          <button id="closeHelp" type="button">Back to game</button>
+        </div>
+      </div>
+
+      <div class="mobile-controls" aria-hidden="true">
+        <div class="dpad">
+          <button data-key="w">▲</button>
+          <div>
+            <button data-key="a">◀</button>
+            <button data-key="s">▼</button>
+            <button data-key="d">▶</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button data-key="e">E</button>
+          <button data-key=" ">BRAKE</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Original demo made for GitHub Pages. No Rockstar/GTA assets or code are included.
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

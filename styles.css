@@ -1,0 +1,70 @@
+*{box-sizing:border-box}
+:root{
+  color-scheme:dark;
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:#0a0d11;
+  color:#f7f8fa;
+}
+html,body{margin:0;min-height:100%;background:
+radial-gradient(circle at top,#1a2330 0,#0c1118 36%,#080a0e 100%);}
+body{display:flex;justify-content:center}
+button{font:inherit}
+#gameShell{width:min(100%,1500px);padding:18px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-badge{
+  width:48px;height:48px;display:grid;place-items:center;border-radius:14px;
+  background:linear-gradient(145deg,#ffcf45,#f39d22);color:#151515;font-weight:900;
+  box-shadow:0 10px 30px #0008
+}
+h1{font-size:20px;line-height:1;margin:0 0 5px}
+.brand p{margin:0;color:#aab3c0;font-size:12px}
+.status{display:flex;align-items:center;gap:10px;color:#c6cbd4}
+.status button,.modal button{
+  border:1px solid #ffffff18;background:#ffffff0e;color:white;border-radius:11px;padding:9px 13px;
+  cursor:pointer
+}
+.status button:hover,.modal button:hover{background:#ffffff18}
+.game-wrap{position:relative;border-radius:18px;overflow:hidden;border:1px solid #ffffff18;
+box-shadow:0 24px 80px #000b;background:#111}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#15231d}
+.hud{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:8px;pointer-events:none;flex-wrap:wrap}
+.hud-card{
+  min-width:105px;padding:8px 11px;border-radius:12px;background:#0b0f15d9;
+  border:1px solid #ffffff18;backdrop-filter:blur(12px);box-shadow:0 8px 20px #0006
+}
+.hud-card span{display:block;color:#9ba5b3;font-size:10px;text-transform:uppercase;letter-spacing:.11em}
+.hud-card strong{font-size:15px}
+.hud-card.wide{min-width:280px;flex:1}
+.toast{
+  position:absolute;left:50%;bottom:22px;transform:translateX(-50%) translateY(18px);
+  opacity:0;background:#0c1016e8;border:1px solid #ffffff20;border-radius:999px;padding:10px 16px;
+  transition:.25s;pointer-events:none;font-weight:700;box-shadow:0 10px 35px #0008;white-space:nowrap
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{position:absolute;inset:0;background:#06080bd6;display:grid;place-items:center;padding:22px;z-index:10}
+.modal.hidden{display:none}
+.modal-card{width:min(620px,100%);padding:24px;border-radius:20px;background:#111720;border:1px solid #ffffff1d;box-shadow:0 24px 70px #000b}
+.modal-card h2{margin-top:0}
+.control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.control-grid>div{background:#ffffff08;border:1px solid #ffffff12;padding:12px;border-radius:12px;display:flex;gap:10px;align-items:center}
+kbd{background:#f0f2f5;color:#111;border-radius:7px;padding:5px 8px;font-weight:900;box-shadow:inset 0 -2px 0 #aaa}
+.tip{color:#b9c1cc;line-height:1.5}
+footer{color:#6f7885;font-size:11px;text-align:center;padding:14px 8px 3px}
+.mobile-controls{display:none}
+@media (max-width:760px){
+  #gameShell{padding:8px}
+  .topbar{margin:3px 3px 8px}
+  .brand p{display:none}
+  .status #statusText{display:none}
+  .hud{gap:5px;left:7px;right:7px;top:7px}
+  .hud-card{min-width:78px;padding:6px 8px}
+  .hud-card.wide{min-width:100%;order:5}
+  .mobile-controls{display:flex;position:absolute;inset:auto 10px 10px;justify-content:space-between;align-items:flex-end;pointer-events:none}
+  .mobile-controls button{pointer-events:auto;width:52px;height:52px;border-radius:14px;border:1px solid #ffffff24;background:#080b10c9;color:white;font-weight:900}
+  .dpad>button{display:block;margin:0 auto 4px}
+  .dpad>div{display:flex;gap:4px}
+  .actions{display:flex;gap:7px;align-items:end}
+  .actions button:last-child{width:74px;font-size:10px}
+  .toast{bottom:78px;max-width:90%;white-space:normal;text-align:center}
+}
